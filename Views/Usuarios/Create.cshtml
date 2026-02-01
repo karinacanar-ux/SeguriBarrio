@@ -1,0 +1,80 @@
+﻿@model SeguriBarrio.Models.Usuario
+
+@{
+    ViewData["Title"] = "Registrar vecino";
+}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2 class="mb-1">Registrar vecino</h2>
+        <p class="text-muted mb-0">Completa la información para registrar un nuevo vecino en el sistema.</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Nombre</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ej: Karina" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Apellido</label>
+                        <input asp-for="Apellido" class="form-control" placeholder="Ej: Pérez" />
+                        <span asp-validation-for="Apellido" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" placeholder="Ej: 0999999999" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                    </div>
+
+                    @* Si tu modelo Usuario tiene Email, lo mostramos. Si no existe, borra este bloque *@
+                    <div class="col-12 col-md-6">
+                        <label class="form-label fw-semibold">Correo electrónico</label>
+                        <input asp-for="Email" class="form-control" placeholder="Ej: correo@dominio.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                        <div class="form-text">Registre su email.</div>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Barrio</label>
+                        <select asp-for="BarrioId" class="form-select" asp-items="ViewBag.BarrioId">
+                            <option value="">-- Seleccione un barrio --</option>
+                        </select>
+                        <span asp-validation-for="BarrioId" class="text-danger"></span>
+                        <div class="form-text">Asigna el vecino al barrio correspondiente.</div>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i>Crear vecino
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Volver a la lista
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

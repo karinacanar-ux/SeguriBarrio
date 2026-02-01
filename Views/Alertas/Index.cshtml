@@ -1,0 +1,119 @@
+﻿@model IEnumerable<SeguriBarrio.Models.Alerta>
+
+@{
+    ViewData["Title"] = "Alertas";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+        <div>
+            <h2 class="mb-1">Alertas</h2>
+            <p class="text-muted mb-0">Listado de alertas registradas en el sistema.</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary" asp-action="Create">
+                <i class="bi bi-plus-circle me-1"></i>Nueva alerta
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Aún no existen alertas registradas.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 160px;">Tipo</th>
+                                <th>Descripción</th>
+                                <th style="width: 170px;">Fecha y hora</th>
+                                <th style="width: 200px;">Usuario</th>
+                                <th class="text-end" style="width: 190px;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.OrderByDescending(x => x.FechaHora))
+                            {
+                                <tr>
+                                    <td>
+                                        @{
+                                            var tipo = (item.TipoAlerta ?? "").ToLower();
+                                            var cls = "bg-primary";
+
+                                            if (tipo.Contains("robo") || tipo.Contains("asalto"))
+                                                cls = "bg-danger";
+                                            else if (tipo.Contains("sospe") || tipo.Contains("sospech"))
+                                                cls = "bg-warning text-dark";
+                                            else if (tipo.Contains("emerg") || tipo.Contains("urg"))
+                                                cls = "bg-dark";
+                                            else if (tipo.Contains("ruido") || tipo.Contains("vandal"))
+                                                cls = "bg-secondary";
+                                        }
+
+                                        <span class="badge @cls">
+                                            @(string.IsNullOrWhiteSpace(item.TipoAlerta) ? "Sin tipo" : item.TipoAlerta)
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="fw-semibold">
+                                            @(string.IsNullOrWhiteSpace(item.Descripcion) ? "Sin descripción" : item.Descripcion)
+                                        </div>
+                                    </td>
+
+                                    <td class="text-muted">
+                                        @item.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @if (item.Usuario != null)
+                                        {
+                                            <span>
+                                                @item.Usuario.Nombre @item.Usuario.Apellido
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No asignado</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end">
+                                        <div class="btn-group" role="group">
+                                            <a class="btn btn-outline-secondary btn-sm"
+                                               asp-action="Details" asp-route-id="@item.AlertaId" title="Ver detalle">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a class="btn btn-outline-primary btn-sm"
+                                               asp-action="Edit" asp-route-id="@item.AlertaId" title="Editar">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <a class="btn btn-outline-danger btn-sm"
+                                               asp-action="Delete" asp-route-id="@item.AlertaId" title="Eliminar">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

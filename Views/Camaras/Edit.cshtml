@@ -1,0 +1,103 @@
+﻿@model SeguriBarrio.Models.Camara
+
+@{
+    ViewData["Title"] = "Eliminar cámara";
+
+    // Badge de estado
+    var estado = (Model.Estado ?? "").ToLower();
+    var estadoCls = "bg-secondary";
+
+    if (estado.Contains("act"))
+        estadoCls = "bg-success";
+    else if (estado.Contains("inac") || estado.Contains("apag") || estado.Contains("fuera"))
+        estadoCls = "bg-danger";
+    else if (estado.Contains("mant") || estado.Contains("rev"))
+        estadoCls = "bg-warning text-dark";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="mb-3">
+        <h2 class="mb-1">Eliminar cámara</h2>
+        <p class="text-muted mb-0">Confirma si deseas eliminar esta cámara. Esta acción no se puede deshacer.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <!-- Confirmación visual -->
+            <div class="alert alert-warning d-flex align-items-start gap-2">
+                <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+                <div>
+                    <div class="fw-semibold">¿Estás segura de eliminar esta cámara?</div>
+                    <div class="small text-muted">Se eliminará permanentemente del sistema.</div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-geo-alt-fill me-1"></i>Ubicación
+                    </div>
+                    <div class="fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Ubicacion) ? "No registrada" : Model.Ubicacion)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 text-md-end">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-toggle2-on me-1"></i>Estado
+                    </div>
+                    <span class="badge @estadoCls">
+                        @(string.IsNullOrWhiteSpace(Model.Estado) ? "Sin estado" : Model.Estado)
+                    </span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-calendar-check-fill me-1"></i>Fecha de instalación
+                    </div>
+                    <div class="fw-semibold">
+                        @Model.FechaInstalacion.ToString("dd/MM/yyyy")
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-building me-1"></i>Barrio
+                    </div>
+
+                    @if (Model.Barrio != null)
+                    {
+                        <div class="fw-semibold">@Model.Barrio.Nombre</div>
+                        <div class="text-muted small">@Model.Barrio.Ciudad - @Model.Barrio.Sector</div>
+                    }
+                    else
+                    {
+                        <div class="text-muted">No asignado</div>
+                    }
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Form eliminar -->
+            <form asp-action="Delete" method="post" class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+                <input type="hidden" asp-for="CamaraId" />
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i>Sí, eliminar
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,74 @@
+﻿@model SeguriBarrio.Models.Evento
+
+@{
+    ViewData["Title"] = "Editar evento";
+}
+
+<div class="container mt-4">
+
+    <div class="mb-4">
+        <h2 class="mb-1">Editar evento</h2>
+        <p class="text-muted mb-0">Actualiza la información del evento asociado a una alerta.</p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- PK -->
+                <input type="hidden" asp-for="EventoId" />
+
+                <!-- Título -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Título</label>
+                    <input asp-for="Titulo" class="form-control" placeholder="Ej: Reunión de Gestión de Seguridad" />
+                    <span asp-validation-for="Titulo" class="text-danger"></span>
+                </div>
+
+                <!-- Observación -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Observación</label>
+                    <textarea asp-for="Observacion" class="form-control" rows="3"
+                              placeholder="Ej: La reunión será en la casa comunal..."></textarea>
+                    <span asp-validation-for="Observacion" class="text-danger"></span>
+                </div>
+
+                <!-- Fecha y hora -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Fecha y hora del evento</label>
+                    <input asp-for="FechaEvento" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="FechaEvento" class="text-danger"></span>
+                    <div class="form-text">Actualiza la fecha y hora programada del evento.</div>
+                </div>
+
+                <!-- Alerta -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Alerta relacionada</label>
+                    <select asp-for="AlertaId" class="form-select" asp-items="ViewBag.AlertaId">
+                        <option value="">-- Selecciona una alerta --</option>
+                    </select>
+                    <span asp-validation-for="AlertaId" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save2 me-1"></i>Guardar cambios
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Volver a la lista
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

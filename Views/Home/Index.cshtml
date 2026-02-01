@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-5">
+
+    <!-- Título principal -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold mb-3">SeguriBarrio</h1>
+        <p class="fs-5 text-muted">
+            Aplicación diseñada para la gestión de la seguridad de su barrio,
+            permitiendo registrar alertas, eventos y monitorear la actividad de forma centralizada.
+        </p>
+    </div>
+
+    <!-- Opciones principales -->
+    <div class="row g-4">
+
+        <!-- Alertas -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-bell-fill fs-1 text-primary mb-3"></i>
+                    <h5 class="card-title">Alertas</h5>
+                    <p class="card-text text-muted">
+                        Registro y visualización de alertas reportadas por los vecinos.
+                    </p>
+                    <a asp-controller="Alertas" asp-action="Index" class="btn btn-primary w-100">
+                        Ver alertas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eventos -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-clipboard-data-fill fs-1 text-primary mb-3"></i>
+                    <h5 class="card-title">Eventos</h5>
+                    <p class="card-text text-muted">
+                        Seguimiento de eventos asociados a alertas de seguridad.
+                    </p>
+                    <a asp-controller="Eventos" asp-action="Index" class="btn btn-primary w-100">
+                        Ver eventos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-graph-up-arrow fs-1 text-primary mb-3"></i>
+                    <h5 class="card-title">Resumen</h5>
+                    <p class="card-text text-muted">
+                        Visualización de estadísticas e indicadores del sistema.
+                    </p>
+                    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary w-100">
+                        Ver resumen
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Administración (solo visible para admins por menú) -->
+        <!-- Administración -->
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card shadow-sm h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-shield-lock-fill fs-1 text-primary mb-3"></i>
+                    <h5 class="card-title">Administración</h5>
+                    <p class="card-text text-muted">
+                        Gestión de barrios, cámaras y usuarios del sistema.
+                    </p>
+
+                    @if (User.IsInRole("Administrador"))
+                    {
+                        <a asp-controller="Barrios" asp-action="Index" class="btn btn-primary w-100">
+                            Ir a administración
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary w-100 py-2">
+                            Acceso restringido
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+

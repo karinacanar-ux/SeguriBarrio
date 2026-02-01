@@ -1,0 +1,114 @@
+﻿@model SeguriBarrio.Models.Evento
+
+@{
+    ViewData["Title"] = "Eliminar evento";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="mb-3">
+        <h2 class="mb-1">Eliminar evento</h2>
+        <p class="text-muted mb-0">Confirma si deseas eliminar este evento. Esta acción no se puede deshacer.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <!-- Confirmación visual -->
+            <div class="alert alert-warning d-flex align-items-start gap-2">
+                <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+                <div>
+                    <div class="fw-semibold">¿Estás segura de eliminar este evento?</div>
+                    <div class="small text-muted">Se eliminará permanentemente del sistema.</div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-7">
+                    <div class="text-muted small mb-1">Título</div>
+                    <div class="fs-5 fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Titulo) ? "Sin título" : Model.Titulo)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-5 text-md-end">
+                    <div class="text-muted small mb-1">Fecha y hora</div>
+                    <div class="fw-semibold">
+                        @Model.FechaEvento.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-chat-left-text-fill me-1"></i>Observación
+                    </div>
+                    <div class="fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Observacion) ? "Sin observación registrada." : Model.Observacion)
+                    </div>
+                </div>
+
+                <!-- Alerta relacionada (resumen) -->
+                <div class="col-12">
+                    <div class="card border-0 bg-light">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <i class="bi bi-bell-fill text-primary"></i>
+                                <div class="fw-semibold">Alerta relacionada</div>
+                            </div>
+
+                            @if (Model.Alerta != null)
+                            {
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-4">
+                                        <div class="text-muted small">Tipo</div>
+                                        <div class="fw-semibold">
+                                            @(string.IsNullOrWhiteSpace(Model.Alerta.TipoAlerta) ? "Sin tipo" : Model.Alerta.TipoAlerta)
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-5">
+                                        <div class="text-muted small">Ubicación</div>
+                                        <div class="fw-semibold">
+                                            @(string.IsNullOrWhiteSpace(Model.Alerta.Descripcion) ? "No registrada" : Model.Alerta.Descripcion)
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-md-3">
+                                        <div class="text-muted small">Fecha alerta</div>
+                                        <div class="fw-semibold">
+                                            @Model.Alerta.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-muted">Este evento no tiene una alerta asociada.</div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Form eliminar -->
+            <form asp-action="Delete" method="post" class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+                <input type="hidden" asp-for="EventoId" />
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i>Sí, eliminar
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>

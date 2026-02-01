@@ -1,0 +1,92 @@
+﻿@model SeguriBarrio.Models.Barrio
+
+@{
+    ViewData["Title"] = "Eliminar barrio";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="mb-3">
+        <h2 class="mb-1">Eliminar barrio</h2>
+        <p class="text-muted mb-0">Confirma si deseas eliminar este barrio. Esta acción no se puede deshacer.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <!-- Confirmación visual -->
+            <div class="alert alert-warning d-flex align-items-start gap-2">
+                <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+                <div>
+                    <div class="fw-semibold">¿Estás seguro de eliminar este barrio?</div>
+                    <div class="small text-muted">Se eliminará permanentemente del sistema.</div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-4">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-hash me-1"></i>ID
+                    </div>
+                    <div class="fw-semibold">@Model.BarrioId</div>
+                </div>
+
+                <div class="col-12 col-md-8">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-house-door-fill me-1"></i>Nombre del barrio
+                    </div>
+                    <div class="fs-5 fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Nombre) ? "Sin nombre" : Model.Nombre)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-buildings-fill me-1"></i>Ciudad
+                    </div>
+                    <div class="fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Ciudad) ? "—" : Model.Ciudad)
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-geo-alt-fill me-1"></i>Sector
+                    </div>
+                    <div class="fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Sector) ? "—" : Model.Sector)
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-calendar-event-fill me-1"></i>Fecha de registro
+                    </div>
+                    <div class="fw-semibold">
+                        @Model.FechaRegistro.ToString("dd/MM/yyyy")
+                    </div>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Form eliminar -->
+            <form asp-action="Delete" method="post" class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+                <input type="hidden" asp-for="BarrioId" />
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i>Sí, eliminar
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,103 @@
+﻿@model SeguriBarrio.Models.Alerta
+
+@{
+    ViewData["Title"] = "Eliminar alerta";
+
+    // Badge por tipo (igual que Index/Details)
+    var tipo = (Model.TipoAlerta ?? "").ToLower();
+    var cls = "bg-primary";
+
+    if (tipo.Contains("robo") || tipo.Contains("asalto"))
+        cls = "bg-danger";
+    else if (tipo.Contains("sospe") || tipo.Contains("sospech"))
+        cls = "bg-warning text-dark";
+    else if (tipo.Contains("emerg") || tipo.Contains("urg"))
+        cls = "bg-dark";
+    else if (tipo.Contains("ruido") || tipo.Contains("vandal"))
+        cls = "bg-secondary";
+}
+
+<div class="container mt-4">
+
+    <!-- Encabezado -->
+    <div class="mb-3">
+        <h2 class="mb-1">Eliminar alerta</h2>
+        <p class="text-muted mb-0">Confirma si deseas eliminar esta alerta. Esta acción no se puede deshacer.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <!-- Alerta visual -->
+            <div class="alert alert-warning d-flex align-items-start gap-2">
+                <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+                <div>
+                    <div class="fw-semibold">¿Estás seguro de eliminar esta alerta?</div>
+                    <div class="small text-muted">Se eliminará permanentemente del sistema.</div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6">
+                    <div class="text-muted small mb-1">Tipo de alerta</div>
+                    <span class="badge @cls">
+                        @(string.IsNullOrWhiteSpace(Model.TipoAlerta) ? "Sin tipo" : Model.TipoAlerta)
+                    </span>
+                </div>
+
+                <div class="col-12 col-md-6 text-md-end">
+                    <div class="text-muted small mb-1">Fecha y hora</div>
+                    <div class="fw-semibold">@Model.FechaHora.ToString("dd/MM/yyyy HH:mm")</div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-geo-alt-fill me-1"></i>Ubicación
+                    </div>
+                    <div class="fw-semibold">
+                        @(string.IsNullOrWhiteSpace(Model.Descripcion) ? "No registrada" : Model.Descripcion)
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small mb-1">
+                        <i class="bi bi-person-fill me-1"></i>Usuario
+                    </div>
+                    @if (Model.Usuario != null)
+                    {
+                        <div class="fw-semibold">@Model.Usuario.Nombre @Model.Usuario.Apellido</div>
+                        @if (!string.IsNullOrWhiteSpace(Model.Usuario.Telefono))
+                        {
+                            <div class="text-muted small">
+                                <i class="bi bi-telephone-fill me-1"></i>@Model.Usuario.Telefono
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-muted">No asignado</div>
+                    }
+                </div>
+
+            </div>
+
+            <hr />
+
+            <!-- Form eliminar -->
+            <form asp-action="Delete" method="post" class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+                <input type="hidden" asp-for="AlertaId" />
+
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Cancelar
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i>Sí, eliminar
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>

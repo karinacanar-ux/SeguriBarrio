@@ -1,0 +1,47 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+:root {
+    --sb-primary: #0b3c5d; /* Azul seguridad */
+    --sb-secondary: #1d6fa5;
+    --sb-light: #f4f8fb;
+}
+
+body {
+    background-color: var(--sb-light);
+}
+
+.navbar {
+    background-color: var(--sb-primary) !important;
+}
+
+.btn-primary {
+    background-color: var(--sb-secondary);
+    border-color: var(--sb-secondary);
+}
+
+    .btn-primary:hover {
+        background-color: #155d8f;
+        border-color: #155d8f;
+    }
+
